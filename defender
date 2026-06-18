@@ -1,0 +1,63 @@
+// ── ENHANCED CYBER-OPS DASHBOARD ──────────────────────
+String buildPage() {
+  // Dynamic UI Colors
+  String themeColor = (sysState == 2) ? "#ff3333" : (sysState == 1 ? "#ffaa00" : "#00f2ff");
+  String shadowColor = (sysState == 2) ? "rgba(255, 51, 51, 0.4)" : "rgba(0, 242, 255, 0.2)";
+  String statusText = (sysState == 2) ? "CRITICAL: ATTACK DETECTED" : "SYSTEM: MONITORING";
+  String statusIcon = (sysState == 2) ? "⚠️" : "🛡️";
+
+  String h = "<!DOCTYPE html><html><head>";
+  h += "<meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1.0'>";
+  h += "<meta http-equiv='refresh' content='2'>";
+  h += "<title>Sentinel ESP32</title>";
+  h += "<style>";
+  h += "body { background: #0a0b10; color: #e0e6ed; font-family: 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }";
+  h += ".container { max-width: 500px; width: 100%; }";
+  h += ".header { text-align: center; margin-bottom: 25px; border-bottom: 1px solid #1f2937; padding-bottom: 15px; }";
+  h += "h1 { font-size: 1.2rem; letter-spacing: 2px; color: #94a3b8; text-transform: uppercase; margin: 0; }";
+  
+  // Status Card
+  h += ".status-card { background: #111827; border: 2px solid " + themeColor + "; border-radius: 12px; padding: 25px; text-align: center; box-shadow: 0 0 20px " + shadowColor + "; margin-bottom: 20px; transition: all 0.5s ease; }";
+  h += ".status-icon { font-size: 3rem; margin-bottom: 10px; }";
+  h += ".status-msg { font-size: 1.4rem; font-weight: 800; color: " + themeColor + "; text-shadow: 0 0 10px " + shadowColor + "; }";
+  
+  // Stats Grid
+  h += ".grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }";
+  h += ".stat-box { background: #1f2937; padding: 15px; border-radius: 10px; border-left: 4px solid " + themeColor + "; }";
+  h += ".label { font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; font-weight: bold; }";
+  h += ".value { font-size: 1.5rem; font-weight: bold; margin-top: 5px; color: #f8fafc; }";
+  
+  // Attacker Log
+  h += ".log-box { background: #111827; border-radius: 10px; padding: 15px; border: 1px solid #374151; }";
+  h += ".log-header { font-size: 0.8rem; color: " + themeColor + "; margin-bottom: 10px; border-bottom: 1px solid #374151; padding-bottom: 5px; }";
+  h += ".mac-address { font-family: monospace; font-size: 1.1rem; color: #f1f5f9; }";
+  
+  // Footer Button
+  h += ".btn { display: block; width: 100%; margin-top: 20px; padding: 12px; background: transparent; border: 1px solid #475569; color: #94a3b8; border-radius: 8px; text-decoration: none; text-align: center; font-size: 0.8rem; }";
+  h += ".btn:hover { background: #1f2937; color: white; }";
+  h += "</style></head><body>";
+
+  h += "<div class='container'>";
+  h += "<div class='header'><h1>Sentinel WiFi IDS</h1></div>";
+  
+  h += "<div class='status-card'>";
+  h += "<div class='status-icon'>" + statusIcon + "</div>";
+  h += "<div class='status-msg'>" + statusText + "</div>";
+  h += "</div>";
+
+  h += "<div class='grid'>";
+  h += "<div class='stat-box'><div class='label'>Threat Count</div><div class='value'>" + String(totalDeauths) + "</div></div>";
+  h += "<div class='stat-box'><div class='label'>Current Channel</div><div class='value'>1</div></div>";
+  h += "</div>";
+
+  h += "<div class='log-box'>";
+  h += "<div class='log-header'>LATEST SOURCE IDENTIFIED</div>";
+  h += "<div class='mac-address'>" + lastAttacker + "</div>";
+  h += "</div>";
+
+  h += "<a href='/clear' class='btn'>RESET SYSTEM LOGS</a>";
+  h += "<div style='text-align:center; margin-top:15px; font-size:0.7rem; color:#475569;'>LOCAL IP: 192.168.4.1 | SYSTEM ACTIVE</div>";
+  h += "</div></body></html>";
+  
+  return h;
+}
